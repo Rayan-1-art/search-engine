@@ -11,3 +11,16 @@ target_compile_options(search_core PUBLIC -Wall -Wextra)
 add_executable(search src/main.cpp)
 target_link_libraries(search PRIVATE search_core)
 
+# --- tests ---
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.tar.gz
+)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+add_executable(search_tests tests/test_hello.cpp)
+target_link_libraries(search_tests PRIVATE search_core GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(search_tests)
