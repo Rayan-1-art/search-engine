@@ -4,7 +4,7 @@ project(search_engine LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(search_core src/hello.cpp)
+add_library(search_core src/hello.cpp src/tokenizer.cpp)
 target_include_directories(search_core PUBLIC include)
 target_compile_options(search_core PUBLIC -Wall -Wextra)
 
@@ -20,7 +20,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(search_tests tests/test_hello.cpp)
+add_executable(search_tests tests/test_hello.cpp tests/test_tokenizer.cpp)
 target_link_libraries(search_tests PRIVATE search_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(search_tests)
+
