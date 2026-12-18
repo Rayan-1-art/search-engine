@@ -1,0 +1,5 @@
+the quick brown fox jumps over the lazy dog
+a fast brown dog chased the fox
+search engines use an inverted index
+tf idf ranks rare words higher than common words
+the lazy cat slept all day
